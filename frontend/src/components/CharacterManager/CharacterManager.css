@@ -1,0 +1,885 @@
+.cm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+}
+
+.cm-page {
+  max-width: 720px;
+  width: 100%;
+  padding: 16px;
+  min-height: 100dvh;
+  min-height: 100vh;
+  background: #f9fafb;
+  overflow-y: auto;
+}
+
+/* ── 头部 ── */
+.cm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.cm-back-btn {
+  font-size: 14px;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.cm-back-btn:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.cm-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.cm-create-btn {
+  font-size: 14px;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cm-create-btn:hover {
+  background: #4338ca;
+}
+
+/* ── 分区 ── */
+.cm-section {
+  margin-bottom: 24px;
+}
+
+.cm-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cm-empty-hint {
+  font-weight: 400;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ── 角色卡片网格 ── */
+.cm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.cm-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.15s;
+}
+
+.cm-card-avatar {
+  font-size: 32px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cm-card-avatar-wrap {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cm-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.cm-card-desc {
+  font-size: 13px;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-badge-preset {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.cm-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* ── 显示/隐藏开关 ── */
+.cm-toggle-btn {
+  font-size: 12px;
+  padding: 3px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cm-toggle-on {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.cm-toggle-on:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.cm-toggle-off {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+}
+
+.cm-toggle-off:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.cm-action-btn {
+  font-size: 13px;
+  padding: 4px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cm-edit-btn {
+  color: #4f46e5;
+}
+
+.cm-edit-btn:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+}
+
+.cm-delete-btn {
+  color: #dc2626;
+}
+
+.cm-delete-btn:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+/* ── 弹窗 ── */
+.cm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.cm-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.cm-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 20px;
+}
+
+.cm-form-group {
+  margin-bottom: 16px;
+}
+
+.cm-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.cm-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1f2937;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.cm-input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+}
+
+.cm-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1f2937;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.cm-textarea:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+}
+
+.cm-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1f2937;
+  background: white;
+  outline: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.cm-select:focus {
+  border-color: #818cf8;
+}
+
+/* ── Emoji 快选 ── */
+.cm-emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.cm-emoji-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.cm-emoji-btn:hover {
+  border-color: #a5b4fc;
+  background: #eef2ff;
+}
+
+.cm-emoji-btn.active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.cm-emoji-input {
+  width: 60px;
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+}
+
+.cm-emoji-input:focus {
+  border-color: #818cf8;
+}
+
+/* ── 头像 URL + 上传 ── */
+.cm-avatar-url-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cm-avatar-url-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cm-upload-btn:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+}
+
+.cm-upload-hidden {
+  display: none;
+}
+
+.cm-avatar-preview {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.cm-avatar-preview-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+/* ── 立绘上传 ── */
+.cm-form-hint {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 4px 0 8px;
+}
+
+.cm-standee-preview {
+  margin-top: 8px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.cm-standee-preview-img {
+  max-width: 160px;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.cm-standee-remove-btn {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 84px);
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  background: #fef2f2;
+  color: #ef4444;
+  cursor: pointer;
+}
+
+.cm-standee-remove-btn:hover {
+  background: #fee2e2;
+}
+
+/* ── 按钮组 ── */
+.cm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cm-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+}
+
+.cm-btn-cancel {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.cm-btn-cancel:hover {
+  background: #e5e7eb;
+}
+
+.cm-btn-save {
+  background: #4f46e5;
+  color: white;
+}
+
+.cm-btn-save:hover {
+  background: #4338ca;
+}
+
+.cm-btn-save:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+/* ── 错误信息 ── */
+.cm-error {
+  font-size: 13px;
+  color: #dc2626;
+  margin-top: 8px;
+}
+
+/* ── 加载 ── */
+.cm-loading {
+  text-align: center;
+  padding: 40px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ── 音色+风格并排 ── */
+.cm-form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.cm-form-group-half {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── 暗色模式 ── */
+@media (prefers-color-scheme: dark) {
+  .cm-overlay {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .cm-page {
+    background: #0d0e14;
+  }
+
+  .cm-title {
+    color: #f3f4f6;
+  }
+
+  .cm-back-btn {
+    color: #9ca3af;
+  }
+
+  .cm-back-btn:hover {
+    background: #1e1f2b;
+    color: #f3f4f6;
+  }
+
+  .cm-section-title {
+    color: #d1d5db;
+  }
+
+  .cm-card {
+    background: #16171d;
+    border-color: #2e303a;
+  }
+
+  .cm-card-avatar {
+    background: #1e1f2b;
+  }
+
+  .cm-card-name {
+    color: #f3f4f6;
+  }
+
+  .cm-card-desc {
+    color: #9ca3af;
+  }
+
+  .cm-badge-preset {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+  }
+
+  .cm-action-btn {
+    background: #1e1f2b;
+    border-color: #2e303a;
+  }
+
+  .cm-toggle-btn {
+    background: #1e1f2b;
+    border-color: #2e303a;
+  }
+
+  .cm-toggle-on {
+    background: rgba(5, 150, 105, 0.15);
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+
+  .cm-toggle-off {
+    background: #1e1f2b;
+    color: #6b7280;
+    border-color: #2e303a;
+  }
+
+  .cm-edit-btn {
+    color: #a5b4fc;
+  }
+
+  .cm-edit-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: #6366f1;
+  }
+
+  .cm-delete-btn {
+    color: #f87171;
+  }
+
+  .cm-delete-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+  }
+
+  .cm-modal {
+    background: #16171d;
+  }
+
+  .cm-modal-title {
+    color: #f3f4f6;
+  }
+
+  .cm-form-group label {
+    color: #d1d5db;
+  }
+
+  .cm-input, .cm-textarea {
+    background: #1e1f2b;
+    border-color: #2e303a;
+    color: #f3f4f6;
+  }
+
+  .cm-input:focus, .cm-textarea:focus {
+    border-color: #6366f1;
+  }
+
+  .cm-select {
+    background: #1e1f2b;
+    border-color: #2e303a;
+    color: #f3f4f6;
+  }
+
+  .cm-emoji-btn {
+    background: #1e1f2b;
+    border-color: #2e303a;
+  }
+
+  .cm-emoji-btn:hover {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+  }
+
+  .cm-emoji-btn.active {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.15);
+  }
+
+  .cm-emoji-input {
+    background: #1e1f2b;
+    border-color: #2e303a;
+    color: #f3f4f6;
+  }
+
+  .cm-btn-cancel {
+    background: #1e1f2b;
+    color: #9ca3af;
+  }
+
+  .cm-btn-cancel:hover {
+    background: #2e303a;
+  }
+}
+
+/* ── 预览按钮 ── */
+.cm-preview-btn {
+  color: #6366f1;
+}
+
+.cm-preview-btn:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+}
+
+/* ── 预览弹窗 ── */
+.cm-preview-modal {
+  max-width: 520px;
+}
+
+.cm-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cm-preview-avatar {
+  font-size: 40px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border-radius: 14px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.cm-preview-avatar-wrap {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-preview-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.cm-preview-desc {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 0;
+}
+
+.cm-preview-section {
+  margin-bottom: 14px;
+}
+
+.cm-preview-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.cm-preview-value {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cm-preview-value-sm {
+  font-size: 13px;
+}
+
+.cm-preview-row {
+  display: flex;
+  gap: 16px;
+}
+
+.cm-preview-row .cm-preview-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-preview-prompt {
+  font-size: 12px;
+  color: #6b7280;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+
+/* ── 预览暗色模式 ── */
+@media (prefers-color-scheme: dark) {
+  .cm-preview-btn {
+    color: #a5b4fc;
+  }
+
+  .cm-preview-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: #6366f1;
+  }
+
+  .cm-card-avatar-wrap {
+    background: #1e1f2b;
+  }
+
+  .cm-upload-btn {
+    background: #1e1f2b;
+    border-color: #2e303a;
+    color: #a5b4fc;
+  }
+
+  .cm-upload-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: #6366f1;
+  }
+
+  .cm-avatar-preview-img {
+    border-color: #2e303a;
+  }
+
+  .cm-standee-preview-img {
+    border-color: #2e303a;
+  }
+
+  .cm-standee-remove-btn {
+    border-color: #7f1d1d;
+    background: #2a1515;
+    color: #f87171;
+  }
+
+  .cm-standee-remove-btn:hover {
+    background: #3a1a1a;
+  }
+
+  .cm-preview-standee-img {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .cm-form-hint {
+    color: #6b7280;
+  }
+
+  .cm-preview-header {
+    border-bottom-color: #2e303a;
+  }
+
+  .cm-preview-avatar {
+    background: #1e1f2b;
+    object-fit: cover;
+  }
+
+  .cm-preview-avatar-wrap {
+    background: #1e1f2b;
+  }
+
+  .cm-preview-name {
+    color: #f3f4f6;
+  }
+
+  .cm-preview-desc {
+    color: #9ca3af;
+  }
+
+  .cm-preview-label {
+    color: #6b7280;
+  }
+
+  .cm-preview-value {
+    color: #d1d5db;
+  }
+
+  .cm-preview-prompt {
+    color: #9ca3af;
+    background: #1e1f2b;
+    border-color: #2e303a;
+  }
+}

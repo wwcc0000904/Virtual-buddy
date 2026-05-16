@@ -1,0 +1,7 @@
+node_modules/
+dist/
+backend/data/
+backend/public/uploads/avatars/
+.env
+*.log
+.DS_Store
