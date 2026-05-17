@@ -29,7 +29,7 @@ function isEdgeVoice(voiceId: string): boolean {
 export const TTSResult = {
   /** 根据 voice ID 判断输出音频格式 */
   getFormat(voiceId: string): 'wav' | 'mp3' {
-    return voiceId.startsWith('edge-') ? 'mp3' : 'wav';
+    return isEdgeVoice(voiceId) ? 'mp3' : 'wav';
   },
 };
 

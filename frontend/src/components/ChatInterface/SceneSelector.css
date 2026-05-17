@@ -1,0 +1,101 @@
+.scene-selector {
+  position: relative;
+}
+
+.scene-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.scene-trigger:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.scene-trigger-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.scene-dropdown {
+  position: absolute;
+  bottom: 48px;
+  left: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+  min-width: 130px;
+  z-index: 100;
+  animation: scene-pop 0.15s ease;
+}
+
+@keyframes scene-pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scene-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+  transition: background 0.15s;
+}
+
+.scene-item:hover {
+  background: #f0f0f0;
+}
+
+.scene-item-active {
+  background: #e8f4fd;
+  color: #07C160;
+  font-weight: 500;
+}
+
+.scene-item-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.scene-item-label {
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .scene-dropdown {
+    background: #2c2c2e;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .scene-item {
+    color: #e5e5e7;
+  }
+
+  .scene-item:hover {
+    background: #3a3a3c;
+  }
+
+  .scene-item-active {
+    background: #3a3a3c;
+    color: #07C160;
+  }
+
+  .scene-trigger:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}

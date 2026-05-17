@@ -10,6 +10,7 @@ import {
   getCharacterById,
   getVisibleCharacters,
   toggleCharacterVisible,
+  getRecentExperiences,
   AVAILABLE_VOICES,
   AVAILABLE_STYLES,
 } from '../services/characterDb.js';
@@ -38,7 +39,7 @@ router.get('/characters/:id', (req, res) => {
 
 // POST /api/characters — 创建自定义角色
 router.post('/characters', (req, res) => {
-  const { name, avatar, description, personality, greeting, tts_voice, tts_style, standee } = req.body;
+  const { name, avatar, description, personality, greeting, tts_voice, tts_style, standee, background } = req.body;
 
   if (!name?.trim()) {
     res.status(400).json({ error: '角色名称不能为空' });
@@ -58,6 +59,7 @@ router.post('/characters', (req, res) => {
     tts_voice: tts_voice || 'default_zh',
     tts_style: tts_style || '',
     standee: standee?.trim() || '',
+    background: background || '{}',
   });
 
   res.status(201).json(character);
@@ -75,7 +77,7 @@ router.put('/characters/:id', (req, res) => {
     return;
   }
 
-  const { name, avatar, description, personality, greeting, tts_voice, tts_style, standee } = req.body;
+  const { name, avatar, description, personality, greeting, tts_voice, tts_style, standee, background } = req.body;
   const updated = updateCharacter(req.params.id, {
     name: name?.trim(),
     avatar: avatar?.trim(),
@@ -85,6 +87,7 @@ router.put('/characters/:id', (req, res) => {
     tts_voice,
     tts_style,
     standee: standee?.trim(),
+    background,
   });
 
   if (!updated) {
@@ -124,6 +127,13 @@ router.patch('/characters/:id/visible', (req, res) => {
     return;
   }
   res.json({ visible: result });
+});
+
+// GET /api/characters/:id/experiences — 获取角色最近经历
+router.get('/characters/:id/experiences', (req, res) => {
+  const limit = parseInt(req.query.limit as string) || 10;
+  const experiences = getRecentExperiences(req.params.id, limit);
+  res.json(experiences);
 });
 
 // GET /api/voices — 可用音色列表

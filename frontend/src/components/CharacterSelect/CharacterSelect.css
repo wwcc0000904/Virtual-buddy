@@ -5,7 +5,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   border-bottom: 1px solid #e5e7eb;
-  background: #f9fafb;
+  background: #EDEDED;
   flex-shrink: 0;
   width: 100%;
   min-width: 0;
@@ -40,14 +40,14 @@
 }
 
 .character-card:hover {
-  border-color: #a5b4fc;
-  background: #eef2ff;
+  border-color: #07C160;
+  background: rgba(7, 193, 96, 0.06);
 }
 
 .character-card.selected {
-  border-color: #4f46e5;
-  background: #eef2ff;
-  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
+  border-color: #07C160;
+  background: rgba(7, 193, 96, 0.1);
+  box-shadow: 0 2px 8px rgba(7, 193, 96, 0.15);
 }
 
 .character-avatar {
@@ -96,14 +96,14 @@
   }
 
   .character-card:hover {
-    border-color: #6366f1;
-    background: rgba(99, 102, 241, 0.1);
+    border-color: #07C160;
+    background: rgba(7, 193, 96, 0.1);
   }
 
   .character-card.selected {
-    border-color: #6366f1;
-    background: rgba(99, 102, 241, 0.15);
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+    border-color: #07C160;
+    background: rgba(7, 193, 96, 0.15);
+    box-shadow: 0 2px 8px rgba(7, 193, 96, 0.2);
   }
 
   .character-name {

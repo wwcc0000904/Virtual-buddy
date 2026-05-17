@@ -7,6 +7,7 @@ import {
   useCallback,
   type ReactNode,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { WebSocketClient } from '../api/ws';
 import type {
   Message,
@@ -19,17 +20,21 @@ interface ChatState {
   connectionStatus: ConnectionStatus;
   isStreaming: boolean;
   isPlaying: boolean;
+  callMode: boolean;
   characterId: string;
+  sessionId: string;
+  scene: string; // 当前场景 ID: default/campus/cafe/mall/library/stadium
 }
 
 type ChatAction =
   | { type: 'ADD_USER_MESSAGE'; content: string }
   | { type: 'APPEND_ASSISTANT_CHUNK'; content: string }
-  | { type: 'FINISH_ASSISTANT_MESSAGE' }
   | { type: 'SET_CONNECTION_STATUS'; status: ConnectionStatus }
   | { type: 'SET_STREAMING'; streaming: boolean }
   | { type: 'SET_PLAYING'; playing: boolean }
-  | { type: 'SWITCH_CHARACTER'; characterId: string; savedMessages: Message[] };
+  | { type: 'SET_CALL_MODE'; callMode: boolean }
+  | { type: 'SET_SCENE'; scene: string }
+  | { type: 'SWITCH_CHARACTER'; characterId: string; savedMessages: Message[]; sessionId: string };
 
 function chatReducer(state: ChatState, action: ChatAction): ChatState {
   switch (action.type) {
@@ -66,9 +71,6 @@ function chatReducer(state: ChatState, action: ChatAction): ChatState {
       return { ...state, messages: msgs };
     }
 
-    case 'FINISH_ASSISTANT_MESSAGE':
-      return { ...state };
-
     case 'SET_CONNECTION_STATUS':
       return { ...state, connectionStatus: action.status };
 
@@ -78,11 +80,18 @@ function chatReducer(state: ChatState, action: ChatAction): ChatState {
     case 'SET_PLAYING':
       return { ...state, isPlaying: action.playing };
 
+    case 'SET_CALL_MODE':
+      return { ...state, callMode: action.callMode };
+
+    case 'SET_SCENE':
+      return { ...state, scene: action.scene };
+
     case 'SWITCH_CHARACTER':
       return {
         ...state,
         characterId: action.characterId,
         messages: action.savedMessages,
+        sessionId: action.sessionId,
         isStreaming: false,
         isPlaying: false,
       };
@@ -97,7 +106,10 @@ const initialState: ChatState = {
   connectionStatus: 'disconnected',
   isStreaming: false,
   isPlaying: false,
+  callMode: false,
   characterId: 'xiaoluo',
+  sessionId: `session-${Date.now()}`,
+  scene: 'default',
 };
 
 const ChatContext = createContext<{
@@ -105,6 +117,10 @@ const ChatContext = createContext<{
   sendMessage: (content: string) => void;
   switchCharacter: (id: string) => void;
   stopAudio: () => void;
+  setCallMode: (on: boolean) => void;
+  onAudioEnded: (cb: (() => void) | null) => void;
+  setScene: (scene: string) => void;
+  sendSceneChange: (scene: string) => void;
   wsClient: WebSocketClient | null;
 } | null>(null);
 
@@ -114,7 +130,7 @@ const FLUSH_INTERVAL_MS = 50; // 定时器间隔，越短越平滑
 export function ChatProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(chatReducer, initialState);
   const wsRef = useRef<WebSocketClient | null>(null);
-  const sessionIdRef = useRef(`session-${Date.now()}`);
+  const sessionIdRef = useRef(initialState.sessionId);
   const characterIdRef = useRef('xiaoluo');
 
   // 按角色隔离的聊天历史
@@ -123,6 +139,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   // 竞态缓冲：切角色后，原角色的响应帧到达时暂存于此
   // key = characterId, value = 完整文本（跳过打字效果直接显示）
   const pendingTextRef = useRef<Map<string, string>>(new Map());
+
+  // 文字消息标记：sendMessage 已经添加了用户消息，user-text 帧回来时跳过（避免重复）
+  // 仅用于区分文字输入 vs 语音输入（STT 结果需要 user-text 帧来显示）
+  const textMessagePendingRef = useRef(false);
 
   // 逐字打字效果
   const charQueueRef = useRef<string[]>([]);
@@ -133,6 +153,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const stopAudioRef = useRef<() => void>(() => {});
+
+  // 通话模式
+  const callModeRef = useRef(false);
+  const audioEndedCbRef = useRef<(() => void) | null>(null);
   // 音频时长，用于同步打字速度
   const audioDurationRef = useRef<number>(0);
   // 音频开始播放时队列中的字符总数（用于计算同步）
@@ -148,7 +172,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           clearInterval(flushTimerRef.current!);
           flushTimerRef.current = null;
           streamDoneRef.current = false;
-          dispatch({ type: 'FINISH_ASSISTANT_MESSAGE' });
           dispatch({ type: 'SET_STREAMING', streaming: false });
         }
         return;
@@ -200,7 +223,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     streamDoneRef.current = false;
     audioDurationRef.current = 0;
     totalCharsAtPlayStartRef.current = 0;
-    dispatch({ type: 'FINISH_ASSISTANT_MESSAGE' });
     dispatch({ type: 'SET_STREAMING', streaming: false });
     dispatch({ type: 'SET_PLAYING', playing: false });
   }, []);
@@ -217,7 +239,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             // 语音STT结果属于别的角色，缓冲
             return;
           }
-          console.log('[ChatStore] Received user-text:', JSON.stringify(frame.content));
+          if (textMessagePendingRef.current) {
+            // 文字输入的回显，sendMessage 已经添加了用户消息，跳过
+            textMessagePendingRef.current = false;
+            return;
+          }
+          // 语音输入的 STT 结果，需要添加用户消息
+          console.log('[ChatStore] Received user-text (voice STT):', JSON.stringify(frame.content));
           dispatch({ type: 'ADD_USER_MESSAGE', content: frame.content });
           dispatch({ type: 'SET_STREAMING', streaming: true });
         } else if (frame.type === 'text') {
@@ -230,14 +258,23 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             return;
           }
           if (frame.content) {
-            // 只入队列，不启动打字（等音频播放时再启动）
+            // 文本内容：直接累加到队列，等 done 或音频播放时再 flush
             charQueueRef.current.push(...frame.content.split(''));
           }
           if (frame.done) {
             streamDoneRef.current = true;
-            // 如果队列有内容但定时器还没启动（无音频场景），立即启动
-            if (charQueueRef.current.length > 0 && !flushTimerRef.current) {
-              startFlush();
+            // 更新场景
+            if ((frame as any).scene) {
+              dispatch({ type: 'SET_SCENE', scene: (frame as any).scene });
+            }
+            // 立即刷新所有已收到的文字（不再等音频）
+            if (charQueueRef.current.length > 0) {
+              if (flushTimerRef.current) {
+                clearInterval(flushTimerRef.current);
+                flushTimerRef.current = null;
+              }
+              const allChars = charQueueRef.current.splice(0).join('');
+              dispatch({ type: 'APPEND_ASSISTANT_CHUNK', content: allChars });
             }
           }
         } else if (frame.type === 'status') {
@@ -259,6 +296,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             audioRef.current = new Audio();
             audioRef.current.addEventListener('ended', () => {
               finishStreaming();
+              // 通话模式：音频播放结束后通知 VoiceInput 自动开始录音
+              if (callModeRef.current && audioEndedCbRef.current) {
+                audioEndedCbRef.current();
+              }
             });
             audioRef.current.addEventListener('loadedmetadata', () => {
               if (audioRef.current && audioRef.current.duration && isFinite(audioRef.current.duration)) {
@@ -327,6 +368,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     if (!content.trim()) return;
     dispatch({ type: 'ADD_USER_MESSAGE', content });
     dispatch({ type: 'SET_STREAMING', streaming: true });
+    textMessagePendingRef.current = true;
     wsRef.current?.send({
       type: 'chat',
       message: content.trim(),
@@ -354,9 +396,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       pendingTextRef.current.delete(id);
     }
 
-    dispatch({ type: 'SWITCH_CHARACTER', characterId: id, savedMessages: saved });
+    const newSessionId = `session-${Date.now()}`;
+    dispatch({ type: 'SWITCH_CHARACTER', characterId: id, savedMessages: saved, sessionId: newSessionId });
+    dispatch({ type: 'SET_SCENE', scene: 'default' });
     characterIdRef.current = id;
-    sessionIdRef.current = `session-${Date.now()}`;
+    sessionIdRef.current = newSessionId;
     // 停止当前音频
     if (audioRef.current) {
       audioRef.current.pause();
@@ -381,8 +425,30 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   stopAudioRef.current = stopAudio;
 
-    return (
-    <ChatContext.Provider value={{ state, sendMessage, switchCharacter, stopAudio, wsClient: wsRef.current }}>
+  const setCallMode = useCallback((on: boolean) => {
+    callModeRef.current = on;
+    dispatch({ type: 'SET_CALL_MODE', callMode: on });
+  }, []);
+
+  const onAudioEnded = useCallback((cb: (() => void) | null) => {
+    audioEndedCbRef.current = cb;
+  }, []);
+
+  const setScene = useCallback((scene: string) => {
+    dispatch({ type: 'SET_SCENE', scene });
+  }, []);
+
+  const sendSceneChange = useCallback((scene: string) => {
+    dispatch({ type: 'SET_SCENE', scene });
+    wsRef.current?.send({
+      type: 'scene-change',
+      scene,
+      characterId: characterIdRef.current,
+    });
+  }, []);
+
+  return (
+    <ChatContext.Provider value={{ state, sendMessage, switchCharacter, stopAudio, setCallMode, onAudioEnded, setScene, sendSceneChange, wsClient: wsRef.current }}>
       {children}
     </ChatContext.Provider>
   );

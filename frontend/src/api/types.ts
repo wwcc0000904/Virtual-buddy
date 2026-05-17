@@ -11,7 +11,14 @@ export interface InterruptFrame {
   type: 'interrupt';
 }
 
-export type ClientFrame = ChatFrame | InterruptFrame;
+export interface VoiceStartFrame {
+  type: 'voice-start';
+  mimeType: string;
+  characterId: string;
+  sessionId: string;
+}
+
+export type ClientFrame = ChatFrame | InterruptFrame | VoiceStartFrame;
 
 export interface TextFrame {
   type: 'text';

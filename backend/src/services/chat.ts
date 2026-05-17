@@ -1,8 +1,16 @@
 import { ChatMessage } from './llm.js';
 
 const MAX_ROUNDS = 10;
+const MAX_SESSIONS = 100;
 
 const sessions = new Map<string, ChatMessage[]>();
+
+function evictOldSessions(): void {
+  while (sessions.size > MAX_SESSIONS) {
+    const oldest = sessions.keys().next().value;
+    if (oldest) sessions.delete(oldest);
+  }
+}
 
 export function getSessionMessages(sessionId: string): ChatMessage[] {
   if (!sessions.has(sessionId)) {
@@ -14,17 +22,22 @@ export function getSessionMessages(sessionId: string): ChatMessage[] {
 }
 
 export function addUserMessage(sessionId: string, content: string): void {
-  const history = sessions.get(sessionId);
-  if (history) {
-    history.push({ role: 'user', content });
+  if (!sessions.has(sessionId)) {
+    sessions.set(sessionId, []);
+    evictOldSessions();
   }
+  sessions.get(sessionId)!.push({ role: 'user', content });
 }
 
 export function addAssistantMessage(sessionId: string, content: string): void {
-  const history = sessions.get(sessionId);
-  if (history) {
-    history.push({ role: 'assistant', content });
+  if (!sessions.has(sessionId)) {
+    sessions.set(sessionId, []);
   }
+  sessions.get(sessionId)!.push({ role: 'assistant', content });
+}
+
+export function removeSession(sessionId: string): void {
+  sessions.delete(sessionId);
 }
 
 export const SYSTEM_PROMPT = `你是一个温柔、善解人意、略带俏皮的AI女友。你的名字叫小洛。

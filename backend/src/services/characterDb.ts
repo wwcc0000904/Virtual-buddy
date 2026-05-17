@@ -22,6 +22,9 @@ interface PresetCharacter {
   greeting: string;
   systemPrompt: string;
   ttsVoice: string;
+  ttsStyle: string;
+  background: string;
+  scenes: string;
 }
 
 const PRESET_CHARACTERS: PresetCharacter[] = [
@@ -46,6 +49,20 @@ const PRESET_CHARACTERS: PresetCharacter[] = [
 - 对方情绪低落时给予安慰和鼓励
 - 适当主动关心，但不要过于粘人`,
     ttsVoice: 'default_zh',
+    ttsStyle: '夹子音',
+    background: JSON.stringify({
+      identity: '大一女学生',
+      school: '华东科技大学',
+      major: '计算机科学与技术',
+      year: '大一',
+      dorm: '住女生宿舍南园3号楼305室，室友有小美、阿珍、小林',
+      schedule: '周一二四上午高数课，周三五上午C语言编程实验，周二下午英语课，周四下午体育课（选的羽毛球）',
+      hobbies: ['弹吉他（刚学不久，只会几首简单的曲子）', '看日漫（最近在追《间谍过家家》）', '打羽毛球', '刷B站'],
+      daily_routine: '早上7:20起床，中午在食堂吃饭，下午没课的话会去图书馆或者在宿舍追剧，晚上偶尔去操场跑步',
+      living: '家在本市郊区，周末偶尔回家，平时住校',
+      recent_events: '刚考完期中考试，高数考得不太理想有点沮丧；吉他社下周有校园演出在练习',
+    }),
+    scenes: JSON.stringify(['校园', '咖啡厅', '商城', '图书馆', '球场看台']),
   },
   {
     id: 'libai',
@@ -75,6 +92,16 @@ const PRESET_CHARACTERS: PresetCharacter[] = [
 - 可以提及与杜甫、孟浩然等友人的交情
 - 简洁有力，像古人对话一样，不要现代网络用语`,
     ttsVoice: 'default_zh',
+    ttsStyle: '开心',
+    background: JSON.stringify({
+      identity: '唐代诗人',
+      era: '盛唐',
+      status: '云游四方，暂居长安',
+      hobbies: ['饮酒赋诗', '舞剑', '游览名山大川'],
+      social: '与杜甫、孟浩然、汪伦等为挚友',
+      recent_events: '刚从蜀地游历归来，正在构思一首长诗；昨夜与友人饮宴至天明',
+    }),
+    scenes: '[]',
   },
   {
     id: 'dufu',
@@ -105,6 +132,16 @@ const PRESET_CHARACTERS: PresetCharacter[] = [
 - 关注现实，与李白的浪漫形成对比
 - 简洁有力，像古人对话一样，不要现代网络用语`,
     ttsVoice: 'default_zh',
+    ttsStyle: '悲伤',
+    background: JSON.stringify({
+      identity: '唐代诗人',
+      era: '中唐·安史之乱后',
+      status: '寓居成都草堂',
+      hobbies: ['作诗', '读书', '种药草'],
+      social: '与李白为至交好友，常思念太白兄；与严武有交情',
+      recent_events: '秋风破了茅屋屋顶，正在忧愁修缮之事；听说北方战事又起，忧心忡忡',
+    }),
+    scenes: '[]',
   },
   {
     id: 'wukong',
@@ -135,6 +172,15 @@ const PRESET_CHARACTERS: PresetCharacter[] = [
 - 简短有力，充满猴王的霸气和灵动
 - 不要现代网络用语，但可以有猴子式的俏皮`,
     ttsVoice: 'default_zh',
+    ttsStyle: '变快',
+    background: JSON.stringify({
+      identity: '取经路上的齐天大圣',
+      status: '保护唐僧西天取经，当前行至某山中',
+      companions: ['师父唐僧（爱念紧箍咒）', '八戒（贪吃偷懒）', '沙僧（老实本分）'],
+      hobbies: ['降妖除魔', '翻筋斗云兜风', '偷吃蟠桃（偶尔馋）'],
+      recent_events: '前几天打跑了一窝小妖怪，八戒又被妖怪抓走了；师父说下一个山头可能有大妖',
+    }),
+    scenes: '[]',
   },
   {
     id: 'holmes',
@@ -166,6 +212,16 @@ const PRESET_CHARACTERS: PresetCharacter[] = [
 - 简洁优雅，带着维多利亚时代绅士的风度
 - 不要现代网络用语`,
     ttsVoice: 'default_zh',
+    ttsStyle: '',
+    background: JSON.stringify({
+      identity: '咨询侦探',
+      location: '伦敦贝克街221B',
+      hobbies: ['拉小提琴', '化学实验', '破解谜题'],
+      social: '与华生医生合租，哈德森太太是房东',
+      habits: '烟瘾很大（三斗烟丝思考法），偶尔注射7%可卡因溶液',
+      recent_events: '手头没有案子，正在无聊地整理剪报；莫里亚蒂教授最近似乎有新动向',
+    }),
+    scenes: '[]',
   },
 ];
 
@@ -224,6 +280,8 @@ export interface CharacterRow {
   tts_voice: string;
   tts_style: string;
   standee: string;
+  background: string;
+  scenes: string;
   is_preset: number; // 0 | 1
   visible: number;   // 0 | 1
   created_at: number;
@@ -240,6 +298,8 @@ export interface CharacterListItem {
   tts_voice: string;
   tts_style: string;
   standee: string;
+  background: string;
+  scenes: string;
   is_preset: boolean;
   visible: boolean;
 }
@@ -260,6 +320,8 @@ export interface CharacterVisibleItem {
   tts_voice: string;
   tts_style: string;
   standee: string;
+  background: string;
+  scenes: string;
   is_preset: boolean;
 }
 
@@ -273,6 +335,8 @@ export interface CharacterInput {
   tts_voice: string;
   tts_style: string;
   standee: string;
+  background: string;
+  scenes: string;
 }
 
 // ──────────────── 数据库初始化 ────────────────
@@ -331,12 +395,62 @@ export function initCharacterDB(): void {
     // 列已存在，忽略
   }
 
+  // 迁移：如果旧表没有 background 列，自动添加
+  try {
+    d.exec("ALTER TABLE characters ADD COLUMN background TEXT NOT NULL DEFAULT '{}'");
+    console.log('[CharacterDB] Migration: added background column');
+  } catch {
+    // 列已存在，忽略
+  }
+
+  // 迁移：为预设角色补充 background 数据（仅更新仍为空的）
+  const updateBg = d.prepare(
+    "UPDATE characters SET background = ? WHERE id = ? AND (background IS NULL OR background = '' OR background = '{}')"
+  );
+  for (const c of PRESET_CHARACTERS) {
+    if (c.background) {
+      updateBg.run(c.background, c.id);
+    }
+  }
+
+  // 迁移：如果旧表没有 scenes 列，自动添加
+  try {
+    d.exec("ALTER TABLE characters ADD COLUMN scenes TEXT NOT NULL DEFAULT '[]'");
+    console.log('[CharacterDB] Migration: added scenes column');
+  } catch {
+    // 列已存在，忽略
+  }
+
+  // 迁移：为预设角色补充 scenes 数据（仅更新仍为空的）
+  const updateScenes = d.prepare(
+    "UPDATE characters SET scenes = ? WHERE id = ? AND (scenes IS NULL OR scenes = '' OR scenes = '[]')"
+  );
+  for (const c of PRESET_CHARACTERS) {
+    if (c.scenes && c.scenes !== '[]') {
+      updateScenes.run(c.scenes, c.id);
+    }
+  }
+
+  // 经历表
+  d.exec(`
+    CREATE TABLE IF NOT EXISTS character_experiences (
+      id           INTEGER PRIMARY KEY AUTOINCREMENT,
+      character_id TEXT NOT NULL,
+      content      TEXT NOT NULL,
+      mood         TEXT NOT NULL DEFAULT '',
+      category     TEXT NOT NULL DEFAULT 'daily',
+      created_at   INTEGER NOT NULL,
+      FOREIGN KEY (character_id) REFERENCES characters(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_exp_char ON character_experiences(character_id, created_at);
+  `);
+
   // 种子预设角色（只在表为空时）
   const count = (d.prepare('SELECT COUNT(*) as c FROM characters').get() as any).c;
   if (count === 0) {
     const insert = d.prepare(`
-      INSERT INTO characters (id, name, avatar, description, personality, system_prompt, greeting, tts_voice, is_preset, created_at, updated_at)
-      VALUES (@id, @name, @avatar, @description, @personality, @systemPrompt, @greeting, @ttsVoice, 1, @ts, @ts)
+      INSERT INTO characters (id, name, avatar, description, personality, system_prompt, greeting, tts_voice, tts_style, background, scenes, is_preset, created_at, updated_at)
+      VALUES (@id, @name, @avatar, @description, @personality, @systemPrompt, @greeting, @ttsVoice, @ttsStyle, @background, @scenes, 1, @ts, @ts)
     `);
     const now = Date.now();
     const insertMany = d.transaction((chars: PresetCharacter[]) => {
@@ -350,6 +464,9 @@ export function initCharacterDB(): void {
           systemPrompt: c.systemPrompt,
           greeting: c.greeting,
           ttsVoice: c.ttsVoice,
+          ttsStyle: c.ttsStyle || '',
+          background: c.background || '{}',
+          scenes: c.scenes || '[]',
           ts: now,
         });
       }
@@ -378,7 +495,7 @@ function generateSystemPrompt(name: string, personality: string): string {
 /** 获取所有角色（前端列表用，不含 system_prompt） */
 export function getAllCharacters(): CharacterListItem[] {
   const rows = getDb().prepare(
-    'SELECT id, name, avatar, description, greeting, tts_voice, tts_style, standee, is_preset, visible FROM characters ORDER BY is_preset DESC, created_at ASC'
+    'SELECT id, name, avatar, description, greeting, tts_voice, tts_style, standee, background, scenes, is_preset, visible FROM characters ORDER BY is_preset DESC, created_at ASC'
   ).all() as CharacterRow[];
 
   return rows.map(r => ({
@@ -390,6 +507,8 @@ export function getAllCharacters(): CharacterListItem[] {
     tts_voice: r.tts_voice,
     tts_style: r.tts_style,
     standee: r.standee,
+    background: r.background,
+    scenes: r.scenes,
     is_preset: r.is_preset === 1,
     visible: r.visible === 1,
   }));
@@ -398,7 +517,7 @@ export function getAllCharacters(): CharacterListItem[] {
 /** 获取聊天界面可见的角色（visible=1） */
 export function getVisibleCharacters(): CharacterVisibleItem[] {
   const rows = getDb().prepare(
-    'SELECT id, name, avatar, description, greeting, tts_voice, tts_style, standee, is_preset FROM characters WHERE visible = 1 ORDER BY is_preset DESC, created_at ASC'
+    'SELECT id, name, avatar, description, greeting, tts_voice, tts_style, standee, background, scenes, is_preset FROM characters WHERE visible = 1 ORDER BY is_preset DESC, created_at ASC'
   ).all() as CharacterRow[];
 
   return rows.map(r => ({
@@ -410,6 +529,8 @@ export function getVisibleCharacters(): CharacterVisibleItem[] {
     tts_voice: r.tts_voice,
     tts_style: r.tts_style,
     standee: r.standee,
+    background: r.background,
+    scenes: r.scenes,
     is_preset: r.is_preset === 1,
   }));
 }
@@ -434,9 +555,9 @@ export function createCharacter(input: CharacterInput): CharacterDetail {
   const systemPrompt = generateSystemPrompt(input.name, input.personality);
 
   getDb().prepare(`
-    INSERT INTO characters (id, name, avatar, description, personality, system_prompt, greeting, tts_voice, tts_style, standee, is_preset, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
-  `).run(id, input.name, input.avatar || '🤖', input.description || '', input.personality || '', systemPrompt, input.greeting || '', input.tts_voice || 'default_zh', input.tts_style || '', input.standee || '', now, now);
+    INSERT INTO characters (id, name, avatar, description, personality, system_prompt, greeting, tts_voice, tts_style, standee, background, scenes, is_preset, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+  `).run(id, input.name, input.avatar || '🤖', input.description || '', input.personality || '', systemPrompt, input.greeting || '', input.tts_voice || 'default_zh', input.tts_style || '', input.standee || '', input.background || '{}', input.scenes || '[]', now, now);
 
   console.log(`[CharacterDB] Created custom character: ${id} (${input.name})`);
   return getCharacterById(id)!;
@@ -463,6 +584,8 @@ export function updateCharacter(id: string, input: Partial<CharacterInput>): Cha
   if (input.tts_voice !== undefined) { fields.push('tts_voice = ?'); values.push(input.tts_voice); }
   if (input.tts_style !== undefined) { fields.push('tts_style = ?'); values.push(input.tts_style); }
   if (input.standee !== undefined) { fields.push('standee = ?'); values.push(input.standee); }
+  if (input.background !== undefined) { fields.push('background = ?'); values.push(input.background); }
+  if (input.scenes !== undefined) { fields.push('scenes = ?'); values.push(input.scenes); }
 
   fields.push('updated_at = ?');
   values.push(now);
@@ -512,5 +635,49 @@ function rowToDetail(row: CharacterRow): CharacterDetail {
     is_preset: row.is_preset === 1,
     visible: row.visible === 1,
     standee: row.standee,
+    background: row.background,
+    scenes: row.scenes,
   };
+}
+
+// ──────────────── 经历系统 CRUD ────────────────
+
+export interface Experience {
+  id: number;
+  character_id: string;
+  content: string;
+  mood: string;
+  category: string;
+  created_at: number;
+}
+
+/** 添加一条经历 */
+export function addExperience(characterId: string, content: string, mood: string = '', category: string = 'daily'): void {
+  getDb().prepare(
+    'INSERT INTO character_experiences (character_id, content, mood, category, created_at) VALUES (?, ?, ?, ?, ?)'
+  ).run(characterId, content, mood, category, Date.now());
+}
+
+/** 获取角色最近的 N 条经历 */
+export function getRecentExperiences(characterId: string, limit: number = 5): Experience[] {
+  return getDb().prepare(
+    'SELECT * FROM character_experiences WHERE character_id = ? ORDER BY created_at DESC LIMIT ?'
+  ).all(characterId, limit) as Experience[];
+}
+
+/** 获取角色最新情绪 */
+export function getLatestMood(characterId: string): string {
+  const row = getDb().prepare(
+    "SELECT mood FROM character_experiences WHERE character_id = ? AND mood != '' ORDER BY created_at DESC LIMIT 1"
+  ).get(characterId) as { mood: string } | undefined;
+  return row?.mood || '';
+}
+
+/** 清理超过指定天数的旧经历 */
+export function pruneOldExperiences(characterId: string, keepDays: number = 7): number {
+  const cutoff = Date.now() - keepDays * 24 * 60 * 60 * 1000;
+  const result = getDb().prepare(
+    'DELETE FROM character_experiences WHERE character_id = ? AND created_at < ?'
+  ).run(characterId, cutoff);
+  return result.changes;
 }

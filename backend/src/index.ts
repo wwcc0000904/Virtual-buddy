@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'http';
 import { initCharacterDB } from './services/characterDb.js';
+import { generateAllExperiences } from './services/experience.js';
 import { setupWebSocket } from './ws/index.js';
 import charactersRouter from './routes/characters.js';
 import avatarsRouter from './routes/avatars.js';
@@ -40,4 +41,14 @@ setupWebSocket(server);
 server.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
   console.log(`WebSocket available at ws://localhost:${PORT}/ws`);
+
+  // 启动时立即生成一次经历，之后每 3 小时执行一次
+  generateAllExperiences().catch(err => {
+    console.error('[Experience] Initial generation failed:', err instanceof Error ? err.message : err);
+  });
+  setInterval(() => {
+    generateAllExperiences().catch(err => {
+      console.error('[Experience] Scheduled generation failed:', err instanceof Error ? err.message : err);
+    });
+  }, 3 * 60 * 60 * 1000);
 });

@@ -31,3 +31,16 @@ export async function* streamChat(
     }
   }
 }
+
+/** 非流式调用，用于经历生成等不需要流式输出的场景 */
+export async function chatCompletion(systemPrompt: string, userMessage: string): Promise<string> {
+  const response = await client.chat.completions.create({
+    model: 'deepseek-v4-flash',
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userMessage },
+    ],
+    max_tokens: 200,
+  });
+  return response.choices[0]?.message?.content?.trim() || '';
+}

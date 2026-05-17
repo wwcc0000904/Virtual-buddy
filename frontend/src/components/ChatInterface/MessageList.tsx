@@ -20,11 +20,7 @@ export function MessageList({ characterName, showCharName, characterAvatar, user
   }, [messages, isStreaming]);
 
   if (messages.length === 0) {
-    return (
-      <div className="msg-list msg-empty">
-        <div className="msg-empty-text">和{characterName || 'AI'}开始聊天吧~</div>
-      </div>
-    );
+    return <div className="msg-list" />;
   }
 
   return (

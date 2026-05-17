@@ -156,6 +156,7 @@ function termFreq(tokens: string[]): Map<string, number> {
   for (const t of tokens) {
     freq.set(t, (freq.get(t) ?? 0) + 1);
   }
+  if (freq.size === 0) return freq;
   // 归一化
   const maxFreq = Math.max(...freq.values());
   for (const [k, v] of freq) {
@@ -298,11 +299,11 @@ export function retrieveRelevantMemories(
 /**
  * 将检索到的记忆格式化成可注入 system prompt 的文本片段
  */
-export function formatMemoriesForPrompt(memories: MemoryEntry[]): string {
+export function formatMemoriesForPrompt(memories: MemoryEntry[], characterName: string = '小洛'): string {
   if (memories.length === 0) return '';
 
   const lines = memories.map(m => {
-    const who = m.role === 'user' ? '他（用户）' : '你（小洛）';
+    const who = m.role === 'user' ? '他（用户）' : `你（${characterName}）`;
     const time = new Date(m.createdAt).toLocaleDateString('zh-CN', {
       month: 'long',
       day: 'numeric',

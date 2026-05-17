@@ -7,6 +7,7 @@ export interface CharacterInfo {
   description: string;
   greeting: string;
   standee: string;
+  scenes?: string;
 }
 
 interface Props {
