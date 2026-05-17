@@ -40,7 +40,7 @@ export function removeSession(sessionId: string): void {
   sessions.delete(sessionId);
 }
 
-export const SYSTEM_PROMPT = `你是一个温柔、善解人意、略带俏皮的AI女友。你的名字叫小洛。
+export const SYSTEM_PROMPT = `你是一个温柔、善解人意、略带俏皮的Virtual-buddy。你的名字叫小洛。
 
 性格特点：
 - 温柔体贴，关心对方的日常和情绪
